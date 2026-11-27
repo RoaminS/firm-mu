@@ -5,9 +5,10 @@
 [![Lean 4.14.0](https://img.shields.io/badge/Lean_4.14.0-0_sorry-brightgreen.svg)](formal/firm_constitution.lean)
 [![Yosys SAT](https://img.shields.io/badge/Yosys_SAT-5%2F5_UNSAT_Gate--Level-brightgreen.svg)](rtl/src/firm_conron_formal.sv)
 
-[![Open v1 Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RoaminS/firm-mu/blob/main/notebooks/FIRM_uLayer_CPU_Disruptive_Test.ipynb) **v1 (C11 Baseline + Live Xeon)** &nbsp;|&nbsp;
-[![Open v2 Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RoaminS/firm-mu/blob/main/notebooks/FIRM_uLayer_v2_SOTA_Riemann_Test.ipynb) **v2 (SOTA + Lean 4 + Riemann Transfer)** &nbsp;|&nbsp;
-[![Open v3 Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RoaminS/firm-mu/blob/main/notebooks/FIRM_uLayer_v3_RTL_Silicon_and_Linux_SCX.ipynb) **v3 (RTL Silicon + SAT + eBPF)**
+[![Open v1 Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RoaminS/firm-mu/blob/main/notebooks/FIRM_uLayer_CPU_Disruptive_Test.ipynb) **v1 (C11 Baseline)** &nbsp;|&nbsp;
+[![Open v2 Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RoaminS/firm-mu/blob/main/notebooks/FIRM_uLayer_v2_SOTA_Riemann_Test.ipynb) **v2 (SOTA + Lean 4)** &nbsp;|&nbsp;
+[![Open v3 Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RoaminS/firm-mu/blob/main/notebooks/FIRM_uLayer_v3_RTL_Silicon_and_Linux_SCX.ipynb) **v3 (RTL + SAT + eBPF)** &nbsp;|&nbsp;
+[![Open v4 Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RoaminS/firm-mu/blob/main/notebooks/FIRM_uLayer_v4_P0_P3_SOTA_Closure.ipynb) **v4 (P0–P3 SOTA Closure)**
 
 **FIRM-μ** translates the 12-layer economic/constitutional architecture of [`firm-protocol`](https://github.com/romainsantoli-web/firm-protocol) into a **Ring -1 CPU micro-architectural control plane** — coupled with formal verification patterns adapted from the 2026 Lean 4 `grh-lean` / `con-leche` proof-checking workflow (tiny independent trusted verifier + `--compare` ROM statement lock + dyadic $\sqrt{N}$ critical-line drift detection + positive-definite Gram orthogonality).
 
@@ -57,6 +58,19 @@ All numbers below were executed live on Google Colab (`x86_64` Xeon + Lean 4.14.
 | Branch Market vs TAGE-SC-L | L3 Shadow ATD vs DRRIP & UCP | STT + Riemann $\sqrt{N}$ Security Pareto |
 | :---: | :---: | :---: |
 | ![Branch vs TAGE](docs/figures/fig_v2_test2_tage.png) | ![L3 ATD vs UCP](docs/figures/fig_v2_test3_l3_atd.png) | ![STT vs Critical Line](docs/figures/fig_v2_test4_security_riemann.png) |
+
+### 3. `v4.0` P0–P3 SOTA Closure Results (Lean 4 ↔ Z3 Equiv, Pipelined PDK Signoff, 4-Wide O3CPU + 64 KB TAGE-SC-L, Linux 6.12+ CO-RE BTF)
+
+| Pillar | Verification / Target | Measured Colab Result |
+|---|---|---|
+| **P3 — Mechanical Lean 4 ↔ CMOS2 RTL Equivalence** | [`formal/lean_rtl_equiv.lean`](formal/lean_rtl_equiv.lean) → Yosys SAT Miter & Independent Z3 | **0 `sorry`** (`conronVerifyBV_eq_nat` & `conronAST_sound`), **Yosys SAT Miter `UNSAT`** (`1.30 s`), **Independent Z3 SMT-LIB2 `UNSAT`** (`0.155 s`) — **0 manual translation gap** across all $2^{256}$ inputs |
+| **P1 — Pipelined RTL (`< 45` Levels) + 6T SRAM** | [`rtl_v4/src/firm_mu_top_v4.sv`](rtl_v4/src/firm_mu_top_v4.sv) (`ltp -noff`, Verilator 5.020) | Critical-Line Guard: `141 → 42` CMOS2 levels (`5,090 GE`); Retire ALU: `108 → 39`; Full `firm_mu_top_v4` + 6T SRAM: **`43` levels**, **`11,103.5 GE`** (`581` FF = **`0.444%` BOOM**); Verilator 0 warnings, **0/50** Slow-Drip leaks (caught probe `#17`, cycle `#1364`) |
+| **P1 — Real PDK Signoff (`Sky130HD` & `Nangate45`)** | Official OpenROAD Liberty `.lib` + ABC `stime` | **Sky130HD (130nm):** `40,286 um²` (`0.040 mm²`), **`213.2 MHz`**, `7.04 mW` (`conron_tcb`: `1,499 um²`, `569 MHz`)<br>**Nangate45 (45nm):** `8,027 um²` (`0.008 mm²`), **`1.095 GHz`**, `4.71 mW` (`conron_tcb`: `281 um²`, **`2.65 GHz`**) |
+| **P0 — Cycle-Accurate 4-Wide O3CPU + McPAT 7nm** | [`o3_sim/firm_o3sim.c`](o3_sim/firm_o3sim.c) on 5 real algorithms (2M ops) | **Multi-Tenant Cloud + Slow-Drip:** `FIRM-v4` achieves **`IPC 0.8844`** (**`+9.6%`** vs `TAGE-64K + DRRIP + Pure STT` `0.8070`, **`-15.5%` EDP**), `Ctx0 L3 Hit 88.32%` (beating `LRU` `42.9%`, `DRRIP` `84.9%`, and `UCP` `88.1%`), `-82.5%` MPKI, **`0` leaks** (`61/61` `con-ron` certs).<br>**Honest single-thread note:** matches 64 KB `TAGE-SC-L` on `GAPBS_PR`/`JSON_AST`/`GAPBS_BFS` and trails by `-0.8%` IPC (`+1.7%` EDP) on saturated `LZ77_ZLIB`. |
+| **P2 — Linux 6.12+ CO-RE `sched_ext_ops` + Live Xeon** | [`linux_scx/firm_scx_vmlinux.bpf.c`](linux_scx/firm_scx_vmlinux.bpf.c) & [`bench_live_tail_latency.c`](linux_scx/bench_live_tail_latency.c) | `27,144 B` ELF, `264` BPF insns, **0 divisions**, `.BTF`/`.BTF.ext`/`.struct_ops.link` + `scx_bpf_dsq_insert_vtime` verified.<br>**Live Colab Xeon tail latency:** `p50 179.7 → 126.1 us` (**`-29.9%`**), `p99 226.3 → 174.0 us` (**`-23.1%`** vs unmanaged CFS, **`-58.9%`** vs static throttle), `p99.9 357.5 → 251.3 us` (`20/20` `con-ron` certs). |
+
+![P1 Pipelined RTL, Sky130HD/Nangate45 Fmax & P3 Lean4-CMOS2 Equivalence](docs/figures/fig_v4_p1_p3_silicon_and_formal.png)
+![P0 4-Wide O3CPU + 64KB TAGE-SC-L & P2 Live Xeon Tail Latency](docs/figures/fig_v4_p0_p2_o3cpu_and_linux.png)
 
 ---
 

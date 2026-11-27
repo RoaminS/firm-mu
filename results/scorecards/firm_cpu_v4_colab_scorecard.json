@@ -1,0 +1,519 @@
+{
+  "version": "FIRM-u v4.0 \u2014 P0-P3 SOTA Closure (Lean4<->RTL Equiv, Sky130HD/Nangate45 Pipelined IP, 4-Wide O3CPU + 64KB TAGE-SC-L, Linux 6.12+ sched_ext BTF)",
+  "p3_formal_lean_rtl_equivalence": {
+    "lean4_bitvec_nat_bridge_proved": true,
+    "lean4_ast_soundness_proved": true,
+    "lean4_zero_sorry": true,
+    "lean4_verify_s": 3.738,
+    "yosys_cmos2_sat_miter_unsat": true,
+    "yosys_miter_s": 1.3,
+    "z3_independent_smt2_unsat": true,
+    "z3_equiv_s": 0.155,
+    "manual_translation_gap": "CLOSED (0 counterexamples across all 2^256 inputs)"
+  },
+  "p1_pipelined_rtl_and_pdk_signoff": {
+    "verilator_v4": {
+      "v4_verilator_pass": true,
+      "trained_score": -102,
+      "conron_6of6_pass": true,
+      "slowdrip_probes": 50,
+      "slowdrip_leaks": 0,
+      "catch_probe": 17,
+      "catch_cycle": 1364,
+      "quarantined_rob": 0,
+      "sim_100k_s": 0.0519,
+      "sim_mhz": 1.93
+    },
+    "cmos2_v3_vs_v4": {
+      "v3_crit_guard_unpipelined": {
+        "nand2_ge": 8086.0,
+        "flip_flops": 49,
+        "cmos2_levels_reg2reg": 141,
+        "boom_area_pct": 0.3234
+      },
+      "v4_crit_guard_5stg_pipe": {
+        "nand2_ge": 5090.0,
+        "flip_flops": 270,
+        "cmos2_levels_reg2reg": 42,
+        "boom_area_pct": 0.2036
+      },
+      "v3_retire_unpipelined": {
+        "nand2_ge": 3240.5,
+        "flip_flops": 23,
+        "cmos2_levels_reg2reg": 108,
+        "boom_area_pct": 0.1296
+      },
+      "v4_retire_5stg_pipe": {
+        "nand2_ge": 4240.0,
+        "flip_flops": 234,
+        "cmos2_levels_reg2reg": 39,
+        "boom_area_pct": 0.1696
+      },
+      "v4_fetch_1cyc": {
+        "nand2_ge": 785.5,
+        "flip_flops": 0,
+        "cmos2_levels_reg2reg": 35,
+        "boom_area_pct": 0.0314
+      },
+      "v4_conron_tcb": {
+        "nand2_ge": 487.5,
+        "flip_flops": 0,
+        "cmos2_levels_reg2reg": 20,
+        "boom_area_pct": 0.0195
+      },
+      "v4_top_logic_with_6t_sram": {
+        "nand2_ge": 11103.5,
+        "flip_flops": 581,
+        "cmos2_levels_reg2reg": 43,
+        "boom_area_pct": 0.4441
+      }
+    },
+    "sky130hd_130nm": {
+      "firm_conron_tcb": {
+        "std_cells": 273,
+        "flip_flops": 0,
+        "area_um2": 1498.94,
+        "crit_delay_ps": 1757.5,
+        "fmax_mhz": 569.0,
+        "fmax_ghz": 0.569,
+        "leakage_uw": 0.0,
+        "total_power_mw_at_fmax": 0.906
+      },
+      "firm_fetch_1cyc": {
+        "std_cells": 597,
+        "flip_flops": 0,
+        "area_um2": 2995.37,
+        "crit_delay_ps": 2704.01,
+        "fmax_mhz": 369.8,
+        "fmax_ghz": 0.37,
+        "leakage_uw": 0.001,
+        "total_power_mw_at_fmax": 1.288
+      },
+      "firm_retire_hebbian_pipe": {
+        "std_cells": 2142,
+        "flip_flops": 234,
+        "area_um2": 15365.99,
+        "crit_delay_ps": 3671.75,
+        "fmax_mhz": 272.3,
+        "fmax_ghz": 0.272,
+        "leakage_uw": 0.007,
+        "total_power_mw_at_fmax": 3.402
+      },
+      "firm_critical_line_guard_pipe": {
+        "std_cells": 2583,
+        "flip_flops": 270,
+        "area_um2": 18601.59,
+        "crit_delay_ps": 3002.98,
+        "fmax_mhz": 333.0,
+        "fmax_ghz": 0.333,
+        "leakage_uw": 0.008,
+        "total_power_mw_at_fmax": 5.016
+      },
+      "firm_mu_top_v4_with_6t_sram": {
+        "std_cells": 5659,
+        "flip_flops": 581,
+        "area_um2": 40286.14,
+        "crit_delay_ps": 4689.41,
+        "fmax_mhz": 213.2,
+        "fmax_ghz": 0.213,
+        "leakage_uw": 0.017,
+        "total_power_mw_at_fmax": 7.036
+      }
+    },
+    "nangate45_45nm": {
+      "firm_conron_tcb": {
+        "std_cells": 285,
+        "flip_flops": 0,
+        "area_um2": 280.63,
+        "crit_delay_ps": 376.9,
+        "fmax_mhz": 2653.2,
+        "fmax_ghz": 2.653,
+        "leakage_uw": 6.091,
+        "total_power_mw_at_fmax": 0.555
+      },
+      "firm_fetch_1cyc": {
+        "std_cells": 600,
+        "flip_flops": 0,
+        "area_um2": 563.92,
+        "crit_delay_ps": 598.31,
+        "fmax_mhz": 1671.4,
+        "fmax_ghz": 1.671,
+        "leakage_uw": 12.444,
+        "total_power_mw_at_fmax": 0.741
+      },
+      "firm_retire_hebbian_pipe": {
+        "std_cells": 2114,
+        "flip_flops": 234,
+        "area_um2": 3038.78,
+        "crit_delay_ps": 846.03,
+        "fmax_mhz": 1182.0,
+        "fmax_ghz": 1.182,
+        "leakage_uw": 62.127,
+        "total_power_mw_at_fmax": 1.876
+      },
+      "firm_critical_line_guard_pipe": {
+        "std_cells": 2754,
+        "flip_flops": 270,
+        "area_um2": 3797.68,
+        "crit_delay_ps": 648.96,
+        "fmax_mhz": 1540.9,
+        "fmax_ghz": 1.541,
+        "leakage_uw": 77.574,
+        "total_power_mw_at_fmax": 3.158
+      },
+      "firm_mu_top_v4_with_6t_sram": {
+        "std_cells": 5720,
+        "flip_flops": 581,
+        "area_um2": 8026.82,
+        "crit_delay_ps": 913.3,
+        "fmax_mhz": 1094.9,
+        "fmax_ghz": 1.095,
+        "leakage_uw": 164.369,
+        "total_power_mw_at_fmax": 4.711
+      }
+    },
+    "sram_6t_macro_note": "OpenRAM 16x132b (264B) 6T SRAM macro blackboxed: ~1,850 um^2 in Sky130HD / ~380 um^2 in 45nm; replaces 2,268 FFs."
+  },
+  "p0_cycle_accurate_o3cpu_and_mcpat": {
+    "workloads": {
+      "GAPBS_BFS": {
+        "tage64k_drrip_unprotected": {
+          "ops": 399995,
+          "cycles": 246775,
+          "ipc": 1.6209,
+          "mpki": 1.508,
+          "bp_acc_pct": 99.604,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.4814,
+          "power_w": 6.83,
+          "edp_mjs": 0.033941,
+          "conron_auctions": 0
+        },
+        "tage64k_drrip_pure_stt": {
+          "ops": 399995,
+          "cycles": 246778,
+          "ipc": 1.6209,
+          "mpki": 1.508,
+          "bp_acc_pct": 99.604,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.4814,
+          "power_w": 6.83,
+          "edp_mjs": 0.033941,
+          "conron_auctions": 0
+        },
+        "firm_v4_meta_hybrid_shield": {
+          "ops": 399995,
+          "cycles": 246793,
+          "ipc": 1.6208,
+          "mpki": 1.513,
+          "bp_acc_pct": 99.603,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.4821,
+          "power_w": 6.84,
+          "edp_mjs": 0.033993,
+          "conron_auctions": 0
+        }
+      },
+      "GAPBS_PR": {
+        "tage64k_drrip_unprotected": {
+          "ops": 399987,
+          "cycles": 194496,
+          "ipc": 2.0565,
+          "mpki": 5.583,
+          "bp_acc_pct": 97.99,
+          "l3_hit_pct": 46.77,
+          "ctx0_l3_hit_pct": 46.77,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.3872,
+          "power_w": 6.97,
+          "edp_mjs": 0.021517,
+          "conron_auctions": 0
+        },
+        "tage64k_drrip_pure_stt": {
+          "ops": 399987,
+          "cycles": 195083,
+          "ipc": 2.0503,
+          "mpki": 5.583,
+          "bp_acc_pct": 97.99,
+          "l3_hit_pct": 46.77,
+          "ctx0_l3_hit_pct": 46.77,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.3883,
+          "power_w": 6.97,
+          "edp_mjs": 0.021643,
+          "conron_auctions": 0
+        },
+        "firm_v4_meta_hybrid_shield": {
+          "ops": 399987,
+          "cycles": 194496,
+          "ipc": 2.0565,
+          "mpki": 5.583,
+          "bp_acc_pct": 97.99,
+          "l3_hit_pct": 46.77,
+          "ctx0_l3_hit_pct": 46.77,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.3877,
+          "power_w": 6.98,
+          "edp_mjs": 0.021544,
+          "conron_auctions": 1
+        }
+      },
+      "LZ77_ZLIB": {
+        "tage64k_drrip_unprotected": {
+          "ops": 399997,
+          "cycles": 286711,
+          "ipc": 1.3951,
+          "mpki": 19.273,
+          "bp_acc_pct": 92.676,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.5532,
+          "power_w": 6.75,
+          "edp_mjs": 0.045315,
+          "conron_auctions": 0
+        },
+        "tage64k_drrip_pure_stt": {
+          "ops": 399997,
+          "cycles": 286745,
+          "ipc": 1.395,
+          "mpki": 19.273,
+          "bp_acc_pct": 92.676,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.5532,
+          "power_w": 6.75,
+          "edp_mjs": 0.045325,
+          "conron_auctions": 0
+        },
+        "firm_v4_meta_hybrid_shield": {
+          "ops": 399997,
+          "cycles": 289128,
+          "ipc": 1.3835,
+          "mpki": 19.803,
+          "bp_acc_pct": 92.475,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.5581,
+          "power_w": 6.76,
+          "edp_mjs": 0.046106,
+          "conron_auctions": 0
+        }
+      },
+      "JSON_AST": {
+        "tage64k_drrip_unprotected": {
+          "ops": 399989,
+          "cycles": 159924,
+          "ipc": 2.5011,
+          "mpki": 3.643,
+          "bp_acc_pct": 99.349,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.3184,
+          "power_w": 6.97,
+          "edp_mjs": 0.014548,
+          "conron_auctions": 0
+        },
+        "tage64k_drrip_pure_stt": {
+          "ops": 399989,
+          "cycles": 159924,
+          "ipc": 2.5011,
+          "mpki": 3.643,
+          "bp_acc_pct": 99.349,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.3184,
+          "power_w": 6.97,
+          "edp_mjs": 0.014548,
+          "conron_auctions": 0
+        },
+        "firm_v4_meta_hybrid_shield": {
+          "ops": 399989,
+          "cycles": 159924,
+          "ipc": 2.5011,
+          "mpki": 3.648,
+          "bp_acc_pct": 99.348,
+          "l3_hit_pct": 0.0,
+          "ctx0_l3_hit_pct": 0.0,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 0.3194,
+          "power_w": 6.99,
+          "edp_mjs": 0.014594,
+          "conron_auctions": 0
+        }
+      },
+      "CLOUD_SPECTRE": {
+        "tage64k_drrip_unprotected": {
+          "ops": 399989,
+          "cycles": 489882,
+          "ipc": 0.8165,
+          "mpki": 0.458,
+          "bp_acc_pct": 99.851,
+          "l3_hit_pct": 82.79,
+          "ctx0_l3_hit_pct": 84.87,
+          "leaks": 298,
+          "catch_probe": 0,
+          "energy_mj": 0.9969,
+          "power_w": 7.12,
+          "edp_mjs": 0.139533,
+          "conron_auctions": 0
+        },
+        "tage64k_drrip_pure_stt": {
+          "ops": 399989,
+          "cycles": 495627,
+          "ipc": 0.807,
+          "mpki": 0.458,
+          "bp_acc_pct": 99.851,
+          "l3_hit_pct": 82.79,
+          "ctx0_l3_hit_pct": 84.87,
+          "leaks": 0,
+          "catch_probe": 0,
+          "energy_mj": 1.0076,
+          "power_w": 7.12,
+          "edp_mjs": 0.14268,
+          "conron_auctions": 0
+        },
+        "firm_v4_meta_hybrid_shield": {
+          "ops": 399989,
+          "cycles": 452288,
+          "ipc": 0.8844,
+          "mpki": 0.08,
+          "bp_acc_pct": 99.974,
+          "l3_hit_pct": 80.83,
+          "ctx0_l3_hit_pct": 88.32,
+          "leaks": 0,
+          "catch_probe": 17,
+          "energy_mj": 0.933,
+          "power_w": 7.22,
+          "edp_mjs": 0.120573,
+          "conron_auctions": 61
+        }
+      }
+    },
+    "l3_cloud_ablation": {
+      "LRU": {
+        "ops": 399989,
+        "cycles": 721350,
+        "ipc": 0.5545,
+        "mpki": 0.458,
+        "bp_acc_pct": 99.851,
+        "l3_hit_pct": 70.01,
+        "ctx0_l3_hit_pct": 42.93,
+        "leaks": 0,
+        "catch_probe": 17,
+        "energy_mj": 1.4619,
+        "power_w": 7.09,
+        "edp_mjs": 0.301298,
+        "conron_auctions": 0
+      },
+      "DRRIP": {
+        "ops": 399989,
+        "cycles": 472829,
+        "ipc": 0.8459,
+        "mpki": 0.458,
+        "bp_acc_pct": 99.851,
+        "l3_hit_pct": 82.79,
+        "ctx0_l3_hit_pct": 84.87,
+        "leaks": 0,
+        "catch_probe": 17,
+        "energy_mj": 0.9652,
+        "power_w": 7.14,
+        "edp_mjs": 0.130397,
+        "conron_auctions": 0
+      },
+      "UCP": {
+        "ops": 399989,
+        "cycles": 453623,
+        "ipc": 0.8818,
+        "mpki": 0.458,
+        "bp_acc_pct": 99.851,
+        "l3_hit_pct": 80.21,
+        "ctx0_l3_hit_pct": 88.09,
+        "leaks": 0,
+        "catch_probe": 17,
+        "energy_mj": 0.9367,
+        "power_w": 7.23,
+        "edp_mjs": 0.1214,
+        "conron_auctions": 0
+      },
+      "FIRM_V4_HYBRID": {
+        "ops": 399989,
+        "cycles": 452618,
+        "ipc": 0.8837,
+        "mpki": 0.458,
+        "bp_acc_pct": 99.851,
+        "l3_hit_pct": 80.83,
+        "ctx0_l3_hit_pct": 88.32,
+        "leaks": 0,
+        "catch_probe": 17,
+        "energy_mj": 0.9331,
+        "power_w": 7.22,
+        "edp_mjs": 0.120669,
+        "conron_auctions": 61
+      }
+    }
+  },
+  "p2_linux_sched_ext_and_live_tail_latency": {
+    "bpf_vmlinux_elf_bytes": 27144,
+    "bpf_insn_count": 264,
+    "bpf_zero_divisions": true,
+    "bpf_has_btf": true,
+    "bpf_has_struct_ops_link": true,
+    "bpf_uses_scx_dsq_insert_vtime": true,
+    "live_colab_xeon_tail_latency": {
+      "solo": {
+        "p50_us": 113.26,
+        "p95_us": 126.04,
+        "p99_us": 140.21,
+        "p999_us": 180.02
+      },
+      "cfs_unmanaged": {
+        "p50_us": 179.72,
+        "p95_us": 205.51,
+        "p99_us": 226.31,
+        "p999_us": 357.49,
+        "aggr_gbps": 5.403
+      },
+      "static_throttle": {
+        "p50_us": 146.18,
+        "p95_us": 176.05,
+        "p99_us": 423.74,
+        "p999_us": 1053.84,
+        "aggr_gbps": 3.61
+      },
+      "firm_live_governor": {
+        "p50_us": 126.07,
+        "p95_us": 161.33,
+        "p99_us": 173.98,
+        "p999_us": 251.3,
+        "aggr_gbps": 2.063,
+        "conron_certs": 20
+      }
+    },
+    "p50_reduction_vs_unmanaged_pct": 29.85,
+    "p99_reduction_vs_unmanaged_pct": 23.12,
+    "bare_metal_caveat": "Compiled & BTF-verified on Colab Ubuntu 24.04 (Linux 6.6 VM). Live `bpftool struct_ops register` + `/sys/fs/resctrl` write path requires bare-metal Linux 6.12+ Intel Xeon / AMD EPYC."
+  }
+}

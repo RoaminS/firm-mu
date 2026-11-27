@@ -18,16 +18,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq gcc clang llvm
 
-      - name: Build v1, v2 shared libraries and run con-ron RDT/CAT daemon
+      - name: Build v1, v2, O3CPU sim & run con-ron RDT/CAT daemon
         run: |
-          make v1 v2 daemon
-          ./build/firm_rdt_daemon
+          make test-c
 
-      - name: Compile Linux sched_ext eBPF program and enforce zero divisions
-        run: make bpf
+      - name: Compile v3 & v4 Linux 6.12+ CO-RE sched_ext eBPF programs (0 divisions)
+        run: |
+          make bpf
+          make bpf-v4
 
   rtl-verilator-yosys-sat:
-    name: SystemVerilog RTL, Verilator, Yosys & Gate-Level SAT
+    name: SystemVerilog RTL (v3 & v4 Pipelined), Verilator, Yosys & Gate-Level SAT
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -37,31 +38,75 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq verilator yosys g++
 
-      - name: Verilator lint (-Wall --assert) and 100k-cycle simulation
-        run: make verilator
+      - name: Verilator lint (-Wall --assert) & 100k-cycle simulation (v3 + v4 pipelined)
+        run: |
+          make verilator
+          make verilator-v4
 
-      - name: Yosys ASIC CMOS2 and Xilinx Artix-7 FPGA synthesis
-        run: make yosys
+      - name: Yosys ASIC CMOS2 (v3 + v4 <45-level check) & Xilinx Artix-7 FPGA synthesis
+        run: |
+          make yosys
+          make yosys-v4
 
       - name: Yosys formal gate-level SAT proofs (5/5 UNSAT)
         run: make sat
 
-  lean4-formal-proofs:
-    name: Lean 4 Constitutional Proofs (0 sorry)
+  lean4-and-z3-equiv:
+    name: Lean 4 Constitutional Proofs (0 sorry) & P3 Z3 Mechanical RTL Equivalence
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install Yosys and Z3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq yosys z3
 
       - name: Install Lean 4.14.0 via elan
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Verify formal/firm_constitution.lean and assert zero sorryAx
+      - name: Verify Lean 4 proofs (0 sorry) and run P3 Z3 equivalence against CMOS2 RTL
         run: |
-          OUT=$(lean formal/firm_constitution.lean 2>&1)
-          echo "$OUT"
-          if echo "$OUT" | grep -q "sorryAx"; then
-            echo "ERROR: sorryAx detected in Lean proof!"
+          OUT1=$(lean formal/firm_constitution.lean 2>&1)
+          echo "$OUT1"
+          OUT2=$(lean formal/lean_rtl_equiv.lean 2>&1)
+          echo "$OUT2"
+          if echo "$OUT1$OUT2" | grep -q "sorryAx"; then
+            echo "ERROR: sorryAx detected!"
             exit 1
           fi
+          mkdir -p build/p3
+          lean --run formal/lean_rtl_equiv.lean build/p3/lean.sv build/p3/lean.smt2
+          yosys -p "read_verilog -sv rtl/src/firm_conron_tcb.sv; synth -top firm_conron_tcb; abc -g cmos2; opt_clean; write_smt2 -wires build/p3/rtl_cmos2.smt2"
+          python3 - << 'EOF'
+          import re, subprocess
+          from pathlib import Path
+          rtl  = Path("build/p3/rtl_cmos2.smt2").read_text()
+          lean = Path("build/p3/lean.smt2").read_text()
+          sort = re.search(r'\(declare-sort \|([^|]+_s)\| 0\)', rtl).group(1)
+          pref = sort[:-2]
+          smt  = f"""(set-logic QF_UFBV)
+          {rtl}
+          {lean}
+          (declare-const s |{sort}|)
+          (assert (|{pref}_h| s))
+          (assert (distinct (|{pref}_n accept_o| s)
+            (lean_conron_accept
+              (|{pref}_n cert_spec_magic_i| s) (|{pref}_n cert_spec_digest_i| s)
+              (|{pref}_n cert_lemma_mask_i| s) (|{pref}_n cert_gram_min_piv_i| s)
+              (|{pref}_n cert_way_sum_wit_i| s) (|{pref}_n rob_depth_i| s)
+              (|{pref}_n prefetch_deg_i| s) (|{pref}_n kill_switch_intact_i| s)
+              (|{pref}_n stt_zero_leak_i| s) (|{pref}_n rollback_armed_i| s)
+              (|{pref}_n evolution_unlocked_i| s)
+              (|{pref}_n w0_i| s) (|{pref}_n w1_i| s) (|{pref}_n w2_i| s) (|{pref}_n w3_i| s)
+              (|{pref}_n max_temp_mc_i| s) (|{pref}_n lr_q16_i| s)
+              (|{pref}_n decay_q16_i| s) (|{pref}_n forbidden_flags_i| s))))
+          (check-sat)
+          """
+          Path("build/p3/check.smt2").write_text(smt)
+          out = subprocess.check_output(["z3", "build/p3/check.smt2"], text=True).strip()
+          print("Z3 Lean4 <-> CMOS2 RTL Equivalence:", out)
+          assert out == "unsat"
+          EOF
