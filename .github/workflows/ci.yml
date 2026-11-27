@@ -1,0 +1,67 @@
+name: FIRM-μ End-to-End Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  c-and-ebpf:
+    name: C11 Engines, con-ron TCB & Linux eBPF
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain (gcc, clang, llvm)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc clang llvm
+
+      - name: Build v1, v2 shared libraries and run con-ron RDT/CAT daemon
+        run: |
+          make v1 v2 daemon
+          ./build/firm_rdt_daemon
+
+      - name: Compile Linux sched_ext eBPF program and enforce zero divisions
+        run: make bpf
+
+  rtl-verilator-yosys-sat:
+    name: SystemVerilog RTL, Verilator, Yosys & Gate-Level SAT
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator and Yosys
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq verilator yosys g++
+
+      - name: Verilator lint (-Wall --assert) and 100k-cycle simulation
+        run: make verilator
+
+      - name: Yosys ASIC CMOS2 and Xilinx Artix-7 FPGA synthesis
+        run: make yosys
+
+      - name: Yosys formal gate-level SAT proofs (5/5 UNSAT)
+        run: make sat
+
+  lean4-formal-proofs:
+    name: Lean 4 Constitutional Proofs (0 sorry)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.14.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Verify formal/firm_constitution.lean and assert zero sorryAx
+        run: |
+          OUT=$(lean formal/firm_constitution.lean 2>&1)
+          echo "$OUT"
+          if echo "$OUT" | grep -q "sorryAx"; then
+            echo "ERROR: sorryAx detected in Lean proof!"
+            exit 1
+          fi

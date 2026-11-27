@@ -1,0 +1,22 @@
+# Build outputs
+build/
+obj_dir/
+*.o
+*.so
+*.dylib
+*.a
+*.exe
+*.vcd
+*.fst
+*.out
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,115 @@
+{
+  "version": "FIRM-u v3.0 \u2014 Synthesizable Silicon IP Core + Deployable Linux sched_ext/RDT Stack",
+  "pillar_a_rtl_silicon": {
+    "verilator": {
+      "verilator_pass": true,
+      "fetch_trained_score": -106,
+      "conron_6of6_rtl_pass": true,
+      "active_gen": 1,
+      "active_ways": [
+        7,
+        3,
+        5,
+        1
+      ],
+      "rtl_slowdrip_probes": 50,
+      "rtl_slowdrip_leaks": 0,
+      "rtl_slowdrip_catch_probe": 17,
+      "rtl_slowdrip_catch_cycle": 1360,
+      "rtl_quarantined_rob": 0,
+      "sim_100k_cycles_sec": 0.072,
+      "sim_mhz": 1.39
+    },
+    "yosys_asic_cmos2": {
+      "firm_fetch_1cyc": {
+        "nand2_ge": 762.5,
+        "flip_flops": 0,
+        "logic_depth_levels": 34,
+        "boom_core_area_pct": 0.0305
+      },
+      "firm_conron_tcb": {
+        "nand2_ge": 486.5,
+        "flip_flops": 0,
+        "logic_depth_levels": 25,
+        "boom_core_area_pct": 0.0195
+      },
+      "firm_retire_hebbian": {
+        "nand2_ge": 3759.5,
+        "flip_flops": 23,
+        "logic_depth_levels": 121,
+        "boom_core_area_pct": 0.1504
+      },
+      "firm_critical_line_guard": {
+        "nand2_ge": 9255.5,
+        "flip_flops": 49,
+        "logic_depth_levels": 327,
+        "boom_core_area_pct": 0.3702
+      },
+      "firm_mu_top": {
+        "nand2_ge": 34552.5,
+        "flip_flops": 2268,
+        "logic_depth_levels": 548,
+        "boom_core_area_pct": 1.3821
+      }
+    },
+    "yosys_fpga_xc7": {
+      "firm_fetch_1cyc": {
+        "luts": 179,
+        "ffs": 0
+      },
+      "firm_conron_tcb": {
+        "luts": 91,
+        "ffs": 0
+      },
+      "firm_mu_top": {
+        "luts": 1409,
+        "ffs": 2268,
+        "dsps": 5
+      }
+    },
+    "yosys_formal_sat_gate_level_proofs": {
+      "prop_inv1_sound_o": {
+        "proved_unsat_zero_counterexamples": true,
+        "elapsed_s": 0.958
+      },
+      "prop_inv2_conserve_o": {
+        "proved_unsat_zero_counterexamples": true,
+        "elapsed_s": 0.927
+      },
+      "prop_anti_monopoly_o": {
+        "proved_unsat_zero_counterexamples": true,
+        "elapsed_s": 0.98
+      },
+      "prop_spec_lock_o": {
+        "proved_unsat_zero_counterexamples": true,
+        "elapsed_s": 1.138
+      },
+      "prop_gram_spd_o": {
+        "proved_unsat_zero_counterexamples": true,
+        "elapsed_s": 1.387
+      }
+    }
+  },
+  "pillar_b_linux_production": {
+    "bpf_elf_bytes": 16824,
+    "bpf_insn_count": 186,
+    "bpf_zero_divisions": true,
+    "rdt_cat_daemon": {
+      "daemon_ok": true,
+      "resctrl_mounted": false,
+      "perf_hw_available": false,
+      "prctl_ssb_status": 2,
+      "conron_accepted": 4,
+      "conron_rejected": 1,
+      "cat_masks_hex": [
+        "0x003f",
+        "0x07c0",
+        "0x7800",
+        "0x8000"
+      ],
+      "cat_full_16way_cover": true,
+      "cat_disjoint": true,
+      "last_schemata": "CLOS0/schemata: L3:0=003f (ways=6) | CLOS1/schemata: L3:0=07c0 (ways=5) | CLOS2/schemata: L3:0=7800 (ways=4) | CLOS3/schemata: L3:0=8000 (ways=1)"
+    }
+  }
+}

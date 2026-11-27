@@ -1,0 +1,80 @@
+{
+  "architecture": "FIRM-u (Ring -1 Constitutional Self-Evolving CPU Micro-Layer)",
+  "source_protocol": "https://github.com/romainsantoli-web/firm-protocol.git",
+  "test0_fidelity": {
+    "max_hebbian_q16_error": 0.00026,
+    "max_isqrt_q16_error": 1.5e-05,
+    "c11_vs_python_speedup_x": 1461.3
+  },
+  "test1_native_overhead": {
+    "hebbian_ns": 5.361,
+    "hebbian_cycles": 11.79,
+    "market_agg_ns": 259.096,
+    "market_agg_cycles": 570.01,
+    "constitution_ns": 5.079,
+    "ledger_seal_ns": 1109.5,
+    "ledger_verify_2048_us": 2201.5,
+    "sram_context_table_bytes": 768
+  },
+  "test2_branch_prediction_market": {
+    "bimodal_acc_pct": 60.24,
+    "gshare_acc_pct": 95.04,
+    "local_acc_pct": 84.47,
+    "perceptron_acc_pct": 96.12,
+    "tournament_acc_pct": 95.02,
+    "firm_acc_pct": 97.56,
+    "tournament_mpki": 8.31,
+    "firm_mpki": 4.07,
+    "tournament_ipc": 2.107,
+    "firm_ipc": 2.433,
+    "phase5_recovery_tournament": 2633,
+    "phase5_recovery_firm": 346,
+    "contrarian_payouts": 6881,
+    "auto_spawns": 1
+  },
+  "test3a_l3_cache_market": {
+    "lru_victim_hit_pct": 60.71,
+    "static_victim_hit_pct": 66.15,
+    "firm_victim_hit_pct": 90.36,
+    "lru_edp_norm": 1.0,
+    "static_edp_norm": 0.812,
+    "firm_edp_norm": 0.486,
+    "final_ways": [
+      5,
+      6,
+      4,
+      1
+    ]
+  },
+  "test3b_live_colab_silicon_contention": {
+    "solo_p50_ns": 97.68,
+    "solo_p99_ns": 107.86,
+    "unmanaged_p50_ns": 107.37,
+    "unmanaged_p99_ns": 125.52,
+    "firm_p50_ns": 102.8,
+    "firm_p99_ns": 123.18,
+    "p50_reduction_pct": 4.3,
+    "p99_reduction_pct": 1.9
+  },
+  "test4_spectre_constitutional_shield": {
+    "unprotected_ipc": 2.627,
+    "blanket_lfence_ipc": 1.003,
+    "firm_shield_ipc": 2.561,
+    "firm_ipc_retained_pct": 97.5,
+    "blanket_ipc_retained_pct": 38.18,
+    "firm_probes_blocked_pct": 99.77,
+    "detection_latency_probes": 3
+  },
+  "test5_evolution_constitution_ledger": {
+    "beneficial_edp_reduction_pct": 28.45,
+    "inv1_blocked": true,
+    "inv2_blocked": true,
+    "stealth_regression_rolled_back": true,
+    "auto_restructurer_spawn_merge_prune": [
+      true,
+      true,
+      true
+    ],
+    "ledger_1bit_tamper_caught_exact_index": true
+  }
+}

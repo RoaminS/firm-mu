@@ -1,0 +1,65 @@
+{
+  "version": "FIRM-u v2.0 (SOTA + Riemann grh-lean / con-ron Transfer)",
+  "lean4_kernel_verified": true,
+  "conron_tcb_loc": 198,
+  "cert_size_bytes": 64,
+  "test1_overhead_and_merkle": {
+    "v1_div_ns": 165.57,
+    "v2_fetch_1cyc_ns": 3.01,
+    "v2_fetch_1cyc_cycles": 6.63,
+    "fetch_speedup_vs_v1": 55.0,
+    "v2_retire_lut_ns": 6.75,
+    "conron_verify_ns": 164.1,
+    "conron_verify_cycles": 361.0,
+    "sha256_seal_ns": 997.5,
+    "ascon_seal_ns": 1453.4,
+    "merkle_entries": 10240,
+    "merkle_epochs": 20,
+    "merkle_tamper_caught_exact_epoch": 7
+  },
+  "test2_branch_vs_tage_scl": {
+    "gshare_acc_pct": 95.13,
+    "perc_acc_pct": 96.35,
+    "tourn_acc_pct": 95.05,
+    "tage_scl_acc_pct": 91.72,
+    "firm_v2_acc_pct": 97.51,
+    "tage_scl_mpki": 13.81,
+    "firm_v2_mpki": 4.15,
+    "tage_scl_ipc": 1.795,
+    "firm_v2_ipc": 2.426,
+    "p5_recovery_tage": 270,
+    "p5_recovery_firm_v2": 256,
+    "gram_echo_rejected": 1,
+    "gram_orth_spawned": 1
+  },
+  "test3_l3_thrashing_cliff_sota": {
+    "ctx0_cliff_lru_pct": 20.42,
+    "ctx0_cliff_drrip_pct": 86.18,
+    "ctx0_cliff_v1_naive_pct": 0.0,
+    "ctx0_cliff_ucp_pct": 98.71,
+    "ctx0_cliff_firm_v2_pct": 98.19,
+    "edp_drrip": 0.319,
+    "edp_v1_naive": 0.837,
+    "edp_ucp": 0.189,
+    "edp_firm_v2": 0.191,
+    "conron_verified_auctions": 200,
+    "atd_sram_bytes": 6144
+  },
+  "test4_security_stt_and_critical_line": {
+    "unprotected_ipc": 2.631,
+    "pure_stt_ipc": 2.302,
+    "firm_v2_ipc": 2.538,
+    "firm_v2_vs_stt_ipc_gain_pct": 10.29,
+    "burst_leaks_v1": 2,
+    "burst_leaks_v2": 0,
+    "slowdrip_leaks_v1": 74,
+    "slowdrip_leaks_v2": 0,
+    "v2_slowdrip_catch_probe": 12,
+    "benign_peak_sn2_n": 0.12,
+    "slowdrip_peak_sn2_n": 66.43
+  },
+  "test5_pcc_conron_suite": {
+    "all_6_cases_passed": true,
+    "beneficial_edp_reduction_pct": 28.45
+  }
+}
