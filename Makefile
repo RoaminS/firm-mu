@@ -49,7 +49,7 @@ verilator: $(BUILD)
 	$(VERILATOR) --cc --exe --build -j 0 -Wall --assert \
 		--Mdir $(BUILD)/obj_dir \
 		--top-module firm_mu_top \
-		$(RTL_SRCS) rtl/tb/tb_firm_mu_top.cpp
+		$(RTL_SRCS) $(CURDIR)/rtl/tb/tb_firm_mu_top.cpp
 	./$(BUILD)/obj_dir/Vfirm_mu_top
 
 yosys: $(BUILD)
