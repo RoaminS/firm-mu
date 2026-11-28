@@ -1,0 +1,177 @@
+{
+  "host_kernel": "Linux 6.18.62-127.181.amzn2023.x86_64",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+  "vcpus": 2,
+  "rounds": 3,
+  "reqs_per_round": 8000,
+  "solo_redis": {
+    "n_reqs": 8000,
+    "elapsed_s": 0.235,
+    "rps": 34064.6,
+    "p50_us": 28.49,
+    "p95_us": 29.13,
+    "p99_us": 33.91,
+    "p999_us": 48.53,
+    "max_us": 94.98,
+    "mean_us": 28.64
+  },
+  "eevdf_avg": {
+    "rps": 19949.6,
+    "p50_us": 21.66,
+    "p95_us": 24.39,
+    "p99_us": 32.91,
+    "p999_us": 9966.12,
+    "max_us": 13522.7,
+    "mean_us": 49.68,
+    "aggressor_bogo_ops_s": 1917.8
+  },
+  "firm_scx_avg": {
+    "rps": 25094.07,
+    "p50_us": 21.02,
+    "p95_us": 21.96,
+    "p99_us": 31.73,
+    "p999_us": 5687.26,
+    "max_us": 8508.11,
+    "mean_us": 39.05,
+    "aggressor_bogo_ops_s": 1882.7
+  },
+  "eevdf_trials": [
+    {
+      "scheduler": "linux_eevdf_default",
+      "redis": {
+        "n_reqs": 8000,
+        "elapsed_s": 0.359,
+        "rps": 22309.7,
+        "p50_us": 21.23,
+        "p95_us": 22.71,
+        "p99_us": 31.38,
+        "p999_us": 9853.65,
+        "max_us": 10875.13,
+        "mean_us": 44.01
+      },
+      "aggressor_bogo_ops_s": 1913.5,
+      "scx_telemetry": null
+    },
+    {
+      "scheduler": "linux_eevdf_default",
+      "redis": {
+        "n_reqs": 8000,
+        "elapsed_s": 0.44,
+        "rps": 18162.5,
+        "p50_us": 21.99,
+        "p95_us": 27.57,
+        "p99_us": 35.44,
+        "p999_us": 10026.86,
+        "max_us": 19241.04,
+        "mean_us": 54.23
+      },
+      "aggressor_bogo_ops_s": 1922.9,
+      "scx_telemetry": null
+    },
+    {
+      "scheduler": "linux_eevdf_default",
+      "redis": {
+        "n_reqs": 8000,
+        "elapsed_s": 0.413,
+        "rps": 19376.6,
+        "p50_us": 21.77,
+        "p95_us": 22.9,
+        "p99_us": 31.91,
+        "p999_us": 10017.86,
+        "max_us": 10451.92,
+        "mean_us": 50.8
+      },
+      "aggressor_bogo_ops_s": 1916.9,
+      "scx_telemetry": null
+    }
+  ],
+  "firm_trials": [
+    {
+      "scheduler": "firm_mu_scx_v4",
+      "redis": {
+        "n_reqs": 8000,
+        "elapsed_s": 0.316,
+        "rps": 25298.3,
+        "p50_us": 21.03,
+        "p95_us": 21.91,
+        "p99_us": 31.62,
+        "p999_us": 5368.95,
+        "max_us": 6935.19,
+        "mean_us": 38.72
+      },
+      "aggressor_bogo_ops_s": 1837.8,
+      "scx_telemetry": {
+        "attached_state": "enabled",
+        "ops_name": "firm_mu_scx_v4",
+        "post_detach_state": "disabled",
+        "duration_s": 1,
+        "total_enqueues": 16655,
+        "total_dispatches": 16655,
+        "fast_idle_hits": 45,
+        "preempt_kicks": 8230,
+        "inv1_quarantines": 0,
+        "inv2_floor_clamps": 2
+      }
+    },
+    {
+      "scheduler": "firm_mu_scx_v4",
+      "redis": {
+        "n_reqs": 8000,
+        "elapsed_s": 0.322,
+        "rps": 24840.3,
+        "p50_us": 21.0,
+        "p95_us": 21.97,
+        "p99_us": 31.7,
+        "p999_us": 5925.78,
+        "max_us": 9131.57,
+        "mean_us": 39.46
+      },
+      "aggressor_bogo_ops_s": 1906.6,
+      "scx_telemetry": {
+        "attached_state": "enabled",
+        "ops_name": "firm_mu_scx_v4",
+        "post_detach_state": "disabled",
+        "duration_s": 2,
+        "total_enqueues": 16677,
+        "total_dispatches": 16676,
+        "fast_idle_hits": 52,
+        "preempt_kicks": 8231,
+        "inv1_quarantines": 0,
+        "inv2_floor_clamps": 1
+      }
+    },
+    {
+      "scheduler": "firm_mu_scx_v4",
+      "redis": {
+        "n_reqs": 8000,
+        "elapsed_s": 0.318,
+        "rps": 25143.6,
+        "p50_us": 21.02,
+        "p95_us": 21.99,
+        "p99_us": 31.87,
+        "p999_us": 5767.04,
+        "max_us": 9457.58,
+        "mean_us": 38.96
+      },
+      "aggressor_bogo_ops_s": 1903.8,
+      "scx_telemetry": {
+        "attached_state": "enabled",
+        "ops_name": "firm_mu_scx_v4",
+        "post_detach_state": "disabled",
+        "duration_s": 1,
+        "total_enqueues": 16675,
+        "total_dispatches": 16675,
+        "fast_idle_hits": 46,
+        "preempt_kicks": 8235,
+        "inv1_quarantines": 0,
+        "inv2_floor_clamps": 0
+      }
+    }
+  ],
+  "delta_p50_us_pct": -2.95,
+  "delta_p95_us_pct": -9.96,
+  "delta_p99_us_pct": -3.59,
+  "delta_p999_us_pct": -42.93,
+  "delta_mean_us_pct": -21.4,
+  "delta_rps_pct": 25.79
+}
