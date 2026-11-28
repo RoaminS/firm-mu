@@ -12,6 +12,7 @@
  *       -lbpf -lelf -lz -o firm_scx_loader
  */
 
+#define _DEFAULT_SOURCE
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include <errno.h>
@@ -34,7 +35,7 @@ struct firm_ctrl_plane {
     uint64_t inv2_floor_clamps;
     uint64_t fast_idle_hits;
     uint64_t preempt_kicks;
-    uint32_t cpu_running_auth[64];
+    uint32_t cpu_running_auth[256];
     uint64_t last_bulk_ns;
 };
 

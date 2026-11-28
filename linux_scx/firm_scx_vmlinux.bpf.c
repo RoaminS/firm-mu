@@ -141,7 +141,7 @@ struct firm_ctrl_plane {
     u64 inv2_floor_clamps;
     u64 fast_idle_hits;
     u64 preempt_kicks;
-    u32 cpu_running_auth[64];
+    u32 cpu_running_auth[256];
     u64 last_bulk_ns;
 };
 
@@ -241,8 +241,8 @@ void firm_enqueue(struct task_struct *p, u64 enq_flags)
         scx_bpf_dsq_insert_vtime(p, FIRM_FAST_DSQ_ID, FIRM_INV2_MIN_SLICE_NS << 2, vtime, enq_flags);
         if (ctrl && (enq_flags & SCX_ENQ_WAKEUP)) {
             s32 cpu = scx_bpf_task_cpu(p);
-            u32 c0  = (u32)cpu & 63u;
-            u32 c1  = ((u32)cpu ^ 1u) & 63u;
+            u32 c0  = (u32)cpu & 255u;
+            u32 c1  = ((u32)cpu ^ 1u) & 255u;
             if (ctrl->cpu_running_auth[c0] < FIRM_FAST_AUTH_THRESH) {
                 scx_bpf_kick_cpu(cpu, SCX_KICK_PREEMPT);
                 __sync_fetch_and_add(&ctrl->preempt_kicks, 1ULL);
@@ -314,7 +314,7 @@ void firm_running(struct task_struct *p)
         st->last_run_ns = bpf_ktime_get_ns();
         if (ctrl) {
             s32 cpu = scx_bpf_task_cpu(p);
-            ctrl->cpu_running_auth[(u32)cpu & 63u] = st->authority_q16;
+            ctrl->cpu_running_auth[(u32)cpu & 255u] = st->authority_q16;
             if (vtime_before(ctrl->vtime_now, st->vtime_ns))
                 ctrl->vtime_now = st->vtime_ns;
         }
