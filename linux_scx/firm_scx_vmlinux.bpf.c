@@ -43,6 +43,7 @@ typedef u8                 bool;
 #define SEC(name)       __attribute__((section(name), used))
 #define __ksym          __attribute__((section(".ksyms")))
 #define __weak          __attribute__((weak))
+#define __always_inline inline __attribute__((always_inline))
 #define __uint(n, v)    int (*n)[v]
 #define __type(n, v)    typeof(v) *n
 
